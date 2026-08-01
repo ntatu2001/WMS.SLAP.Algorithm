@@ -231,7 +231,7 @@ namespace SLAPScheduling.Infrastructure.Repository.Scheduling
             return await _context.ReceiptLots
                                 .Include(x => x.inventoryReceiptEntry)
                                     .ThenInclude(x => x.inventoryReceipt)
-                                .Where(x => x.receiptLotStatus == lotStatus && x.inventoryReceiptEntry.inventoryReceipt.warehouseId == warehouseId)
+                                .Where(x => x.lotStatus == lotStatus && x.inventoryReceiptEntry.inventoryReceipt.warehouseId == warehouseId)
                                 .ToListAsync();
         }
 

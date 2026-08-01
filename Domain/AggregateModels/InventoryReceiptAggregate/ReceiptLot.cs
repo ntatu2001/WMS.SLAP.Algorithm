@@ -8,7 +8,7 @@
         public double importedQuantity { get; set; }
         public List<ReceiptSublot> receiptSublots { get; set; }
         public Material material { get; set; }
-        public LotStatus receiptLotStatus { get; set; }
+        public LotStatus lotStatus { get; set; }
 
         [ForeignKey("inventoryReceiptEntryId")]
         public string InventoryReceiptEntryId { get; set; }
@@ -18,12 +18,12 @@
         {
         }
 
-        public ReceiptLot(string receiptLotId, double importedQuantity, LotStatus receiptLotStatus, string inventoryReceiptEntryId)
+        public ReceiptLot(string receiptLotId, double importedQuantity, LotStatus lotStatus, string inventoryReceiptEntryId)
         {
             this.receiptLotId = receiptLotId;
             this.importedQuantity = importedQuantity;
             this.receiptSublots = new List<ReceiptSublot>();
-            this.receiptLotStatus = receiptLotStatus;
+            this.lotStatus = lotStatus;
             InventoryReceiptEntryId = inventoryReceiptEntryId;
         }
     }

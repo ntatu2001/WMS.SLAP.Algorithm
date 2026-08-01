@@ -4,7 +4,7 @@
     {
         public void Configure(EntityTypeBuilder<MaterialSubLot> builder)
         {
-            builder.HasKey(b => b.subLotId);
+            builder.HasKey(b => b.materialSubLotId);
 
             builder.Property(s => s.subLotStatus)
                 .HasConversion(
@@ -13,7 +13,7 @@
                 .HasMaxLength(50)
                 .IsRequired();
 
-            builder.Property(s => s.existingQuality)
+            builder.Property(s => s.existingQuantity)
                 .IsRequired();
 
             builder.Property(s => s.unitOfMeasure)

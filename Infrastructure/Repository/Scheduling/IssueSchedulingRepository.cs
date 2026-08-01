@@ -45,7 +45,7 @@
             foreach (var issueLot in issueLots)
             {
                 var materialLot = issueLot.materialLot;
-                if (materialLot is not null && issueLot.requestedQuantity > materialLot.exisitingQuantity)
+                if (materialLot is not null && issueLot.requestedQuantity > materialLot.existingQuantity)
                 {
                     yield return issueLot;
                 }

@@ -63,7 +63,7 @@
         {
             CreateMap<ReceiptLot, ReceiptLotDTO>()
                 .ForMember(s => s.ReceiptSublots, s => s.MapFrom(s => s.receiptSublots))
-                .ForMember(s => s.ReceiptLotStatus, s => s.MapFrom(s => s.receiptLotStatus.ToString()));
+                .ForMember(s => s.ReceiptLotStatus, s => s.MapFrom(s => s.lotStatus.ToString()));
         }
 
         public void MapReceiptSublotViewModel()

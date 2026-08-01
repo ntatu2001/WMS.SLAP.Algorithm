@@ -30,7 +30,7 @@ namespace SLAPScheduling.Algorithm.Helpers
 
                 if (materialLot is not null && materialLot.subLots?.Count > 0 && CheckAvailableQuantity(materialLot, issueLot))
                 {
-                    var materialSublots = materialLot.subLots.Where(x => x.existingQuality > 0).OrderBy(x => x.location.GetDistanceToIOPoint()).ToList();
+                    var materialSublots = materialLot.subLots.Where(x => x.existingQuantity > 0).OrderBy(x => x.location.GetDistanceToIOPoint()).ToList();
                     for (int index = 0; index < materialSublots.Count; index++)
                     {
                         var materialSublot = materialSublots[index];
@@ -42,7 +42,7 @@ namespace SLAPScheduling.Algorithm.Helpers
                             requestedQuantity -= issueSublotQuantity;
                             var issueSublot = new IssueSublot(issueSublotId: $"{issueLot.issueLotId}_{index}",
                                                               requestedQuantity: issueSublotQuantity,
-                                                              materialSublotId: materialSublot.subLotId,
+                                                              materialSublotId: materialSublot.materialSubLotId,
                                                               issueLotId: issueLot.issueLotId);
 
                             issueSublot.UpdateMaterialSublot(materialSublot);
@@ -59,7 +59,7 @@ namespace SLAPScheduling.Algorithm.Helpers
 
         private bool CheckAvailableQuantity(MaterialLot materialLot, IssueLot issueLot)
         {
-            var storingQuantity = materialLot.exisitingQuantity;
+            var storingQuantity = materialLot.existingQuantity;
 
             var lotNumber = materialLot.lotNumber;
             var otherRequestQuantity = this.issueLots.Where(x => !x.Equals(issueLot) && x.materialLot.lotNumber.Equals(lotNumber)).Sum(x => x.requestedQuantity);
@@ -70,8 +70,8 @@ namespace SLAPScheduling.Algorithm.Helpers
 
         private double GetAvailableSubLotQuantity(MaterialSubLot materialSubLot, List<IssueSublot> issueSublots)
         {
-            var storingQuantity = materialSubLot.existingQuality;
-            var requestedQuantity = issueSublots.Where(x => x.sublotId.Equals(materialSubLot.subLotId)).Sum(x => x.requestedQuantity);
+            var storingQuantity = materialSubLot.existingQuantity;
+            var requestedQuantity = issueSublots.Where(x => x.sublotId.Equals(materialSubLot.materialSubLotId)).Sum(x => x.requestedQuantity);
 
             return storingQuantity - requestedQuantity;
         }

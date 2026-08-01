@@ -13,7 +13,7 @@
                 .HasMaxLength(50)
                 .IsRequired();
 
-            builder.Property(s => s.exisitingQuantity)
+            builder.Property(s => s.existingQuantity)
                 .IsRequired();
 
             builder.HasOne(s => s.material)

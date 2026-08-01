@@ -28,6 +28,7 @@ global using SLAPScheduling.Domain.AggregateModels.MaterialAggregate.Materials;
 global using SLAPScheduling.Domain.AggregateModels.MaterialAggregate.MaterialSubLots;
 global using SLAPScheduling.Domain.AggregateModels.MaterialLotAdjustmentAggregate;
 global using SLAPScheduling.Domain.AggregateModels.PartyAggregate.Customers;
+global using SLAPScheduling.Domain.AggregateModels.PartyAggregate.Employees;
 global using SLAPScheduling.Domain.AggregateModels.PartyAggregate.People;
 global using SLAPScheduling.Domain.AggregateModels.PartyAggregate.Suppliers;
 global using SLAPScheduling.Domain.AggregateModels.StorageAggregate.Locations;

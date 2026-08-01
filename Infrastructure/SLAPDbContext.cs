@@ -7,6 +7,7 @@
         public DbSet<Supplier> Suppliers { get; set; }
         public DbSet<Person> Persons { get; set; }
         public DbSet<PersonProperty> PersonProperties { get; set; }
+        public DbSet<Employee> Employees { get; set; }
 
         // Storage Aggregate
         public DbSet<Location> Locations { get; set; }
@@ -60,6 +61,7 @@
             // party aggregate
             modelBuilder.ApplyConfiguration(new PersonEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new PersonPropertyEntityTypeConfiguration());
+            modelBuilder.ApplyConfiguration(new EmployeeEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new CustomerEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new SupplierEntityTypeConfiguration());
 

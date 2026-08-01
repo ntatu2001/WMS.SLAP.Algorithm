@@ -64,14 +64,14 @@ namespace SLAPScheduling.Application.Queries.IssueScheduling
                         var getIssueSublots = issueSubLotIDTOs?.Count > 0 ? issueSubLotIDTOs.Where(x => x.LotNumber.Equals(lotNumber)).ToList() : null;
                         if (getIssueSublots?.Count > 0)
                         {
-                            materialSublot.existingQuality -= getIssueSublots.Sum(x => x.RequestedQuantity);
+                            materialSublot.existingQuantity -= getIssueSublots.Sum(x => x.RequestedQuantity);
                         }
 
-                        if (materialSublot.existingQuality > 0)
+                        if (materialSublot.existingQuantity > 0)
                         {
                             var storagePercent = materialSublot.GetStoragePercentage(location);
-                            var materialSubLotIDTO = new MaterialSubLotIDTO(subLotId: materialSublot.subLotId,
-                                                                            existingQuantity: materialSublot.existingQuality,
+                            var materialSubLotIDTO = new MaterialSubLotIDTO(subLotId: materialSublot.materialSubLotId,
+                                                                            existingQuantity: materialSublot.existingQuantity,
                                                                             storagePercentage: storagePercent <= 1.0f ? storagePercent : 1.0f,
                                                                             locationId: location.locationId,
                                                                             lotNumber: lotNumber);

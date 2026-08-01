@@ -3,9 +3,9 @@
     public class MaterialSubLot : Entity, IAggregateRoot
     {
         [Key]
-        public string subLotId { get; set; }
+        public string materialSubLotId { get; set; }
         public LotStatus subLotStatus { get; set; }
-        public double existingQuality { get; set; }
+        public double existingQuantity { get; set; }
         public UnitOfMeasure unitOfMeasure { get; set; }
 
         [ForeignKey("locationId")]
@@ -18,11 +18,11 @@
 
         public List<IssueSublot> issueSublots { get; set; }
 
-        public MaterialSubLot(string subLotId, LotStatus subLotStatus, double existingQuality, UnitOfMeasure unitOfMeasure, string locationId, string lotNumber)
+        public MaterialSubLot(string materialSubLotId, LotStatus subLotStatus, double existingQuantity, UnitOfMeasure unitOfMeasure, string locationId, string lotNumber)
         {
-            this.subLotId = subLotId;
+            this.materialSubLotId = materialSubLotId;
             this.subLotStatus = subLotStatus;
-            this.existingQuality = existingQuality;
+            this.existingQuantity = existingQuantity;
             this.unitOfMeasure = unitOfMeasure;
             this.locationId = locationId;
             this.lotNumber = lotNumber;
@@ -41,14 +41,14 @@
 
         public double GetSublotVolume()
         {
-            if (this.existingQuality == 0)
+            if (this.existingQuantity == 0)
                 return 0;
 
             var material = this.GetMaterial();
             if (material is not null)
             {
                 var packetSize = material.GetPacketSize();
-                var sublotPacketQuantity = Math.Ceiling(this.existingQuality / packetSize);
+                var sublotPacketQuantity = Math.Ceiling(this.existingQuantity / packetSize);
 
                 return material.GetPacketVolume() * sublotPacketQuantity;
             }

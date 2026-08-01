@@ -47,8 +47,8 @@ namespace SLAPScheduling.Application.Queries.ReceiptScheduling
                     materialSubLotRDTOs = location.materialSubLots.Select(x =>
                     {
                         var storagePercent = x.GetStoragePercentage(location);
-                        var materialSublotRDTO = new MaterialSubLotRDTO(subLotId: x.subLotId,
-                                                                        existingQuantity: x.existingQuality,
+                        var materialSublotRDTO = new MaterialSubLotRDTO(subLotId: x.materialSubLotId,
+                                                                        existingQuantity: x.existingQuantity,
                                                                         storagePercentage: storagePercent <= 1.0f ? storagePercent : 1.0f,
                                                                         locationId: location.locationId,
                                                                         lotNumber: x.lotNumber);

@@ -10,7 +10,7 @@
         public string materialId { get; set; }
         public Material material { get; set; }
 
-        public double exisitingQuantity { get; set; }
+        public double existingQuantity { get; set; }
 
         public List<IssueLot> issueLots { get; set; }
         public List<MaterialLotProperty> properties { get; set; }
@@ -18,12 +18,12 @@
         public List<InventoryLog> inventoryLogs { get; set; }
         public List<MaterialLotAdjustment> materialLotAdjustments { get; set; }
 
-        public MaterialLot(string lotNumber, LotStatus lotStatus, string materialId, double exisitingQuantity)
+        public MaterialLot(string lotNumber, LotStatus lotStatus, string materialId, double existingQuantity)
         {
             this.lotNumber = lotNumber;
             this.lotStatus = lotStatus;
             this.materialId = materialId;
-            this.exisitingQuantity = exisitingQuantity;
+            this.existingQuantity = existingQuantity;
             this.subLots = new List<MaterialSubLot>();
             this.properties = new List<MaterialLotProperty>();
         }
