@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Algorithm.Helpers
+﻿namespace WMS.SLAP.Algorithm.Algorithm.Helpers
 {
     public class ReceiptLotSplitter : IDisposable
     {

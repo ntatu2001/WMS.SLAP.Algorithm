@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.MaterialDTOs
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.MaterialDTOs
 {
     public class MaterialSubLotDTO
     {

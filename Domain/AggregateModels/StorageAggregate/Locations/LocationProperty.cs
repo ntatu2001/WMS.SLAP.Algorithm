@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.StorageAggregate.Locations
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.StorageAggregate.Locations
 {
     public class LocationProperty : IAggregateRoot
     {

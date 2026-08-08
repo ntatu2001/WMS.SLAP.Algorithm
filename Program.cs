@@ -1,8 +1,8 @@
-using SLAPScheduling.Domain.InterfaceRepositories.IInventoryIssues;
-using SLAPScheduling.Domain.InterfaceRepositories.IMaterial;
-using SLAPScheduling.Infrastructure.Repository.InventoryIssues;
+using WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IInventoryIssues;
+using WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IMaterial;
+using WMS.SLAP.Algorithm.Infrastructure.Repository.InventoryIssues;
 
-namespace SLAPScheduling
+namespace WMS.SLAP.Algorithm
 {
     public class Program
     {
@@ -16,7 +16,7 @@ namespace SLAPScheduling
 
             // Add the DbContext to the container with the connection EmployeeType
             builder.Services.AddDbContext<SLAPDbContext>(options =>
-                options.UseSqlServer(connectionString, b => b.MigrationsAssembly("SLAPScheduling")));
+                options.UseSqlServer(connectionString, b => b.MigrationsAssembly("WMS.SLAP.Algorithm")));
 
 
             // Register the AutoMapper services with the assembly

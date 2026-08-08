@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.Repository.Scheduling
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Scheduling
 {
     public class IssueSchedulingRepository : BaseRepository, IIssueSchedulingRepository
     {

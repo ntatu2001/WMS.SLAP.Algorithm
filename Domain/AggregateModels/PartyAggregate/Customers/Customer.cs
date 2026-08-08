@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.PartyAggregate.Customers
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.PartyAggregate.Customers
 {
     public class Customer : Entity, IAggregateRoot
     {

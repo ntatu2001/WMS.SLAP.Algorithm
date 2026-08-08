@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.InventoryLogConfigurations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.InventoryLogConfigurations
 {
     public class InventoryLogEntityTypeConfiguration : IEntityTypeConfiguration<InventoryLog>
     {

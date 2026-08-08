@@ -1,7 +1,7 @@
-﻿using SLAPScheduling.Domain.Enum;
+﻿using WMS.SLAP.Algorithm.Domain.Enum;
 using System.Text.Json.Serialization;
 
-namespace SLAPScheduling.Application.DTOs.InventoryReceiptDTOs
+namespace WMS.SLAP.Algorithm.Application.DTOs.InventoryReceiptDTOs
 {
     public class InventoryReceiptDTO
     {

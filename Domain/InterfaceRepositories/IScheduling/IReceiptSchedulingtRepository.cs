@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.InterfaceRepositories.IScheduling
+﻿namespace WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IScheduling
 {
     public interface IReceiptSchedulingRepository
     {

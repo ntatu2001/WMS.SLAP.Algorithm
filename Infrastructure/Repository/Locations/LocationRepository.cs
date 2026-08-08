@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.Repository.Locations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Locations
 {
     public class LocationRepository : BaseRepository, ILocationRepository
     {

@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.InventoryLogAggregate
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.InventoryLogAggregate
 {
     public class InventoryLog : Entity, IAggregateRoot
     {

@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.Repository.Warehouses
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Warehouses
 {
     public class WarehouseRepository : BaseRepository, IWarehouseRepository
     {

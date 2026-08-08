@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.InterfaceRepositories.IMaterial
+﻿namespace WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IMaterial
 {
     public interface IMaterialPropertyRepository : IRepository<MaterialProperty>
     {

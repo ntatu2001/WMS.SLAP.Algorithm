@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.MaterialConfigurations.MaterialClasses
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.MaterialConfigurations.MaterialClasses
 {
     public class MaterialClassPropertyEntityTypeConfiguration : IEntityTypeConfiguration<MaterialClassProperty>
     {

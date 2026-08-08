@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Application.DTOs.ReceiptResults;
+﻿using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
 
-namespace SLAPScheduling.Application.Controllers
+namespace WMS.SLAP.Algorithm.Application.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

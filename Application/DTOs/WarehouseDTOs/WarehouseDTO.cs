@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.WarehouseDTOs
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.WarehouseDTOs
 {
     public class WarehouseDTO
     {

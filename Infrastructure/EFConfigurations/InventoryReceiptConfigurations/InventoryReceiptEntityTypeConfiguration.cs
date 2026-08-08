@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.InventoryReceiptConfigurations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.InventoryReceiptConfigurations
 {
     public class InventoryReceiptEntityTypeConfiguration : IEntityTypeConfiguration<InventoryReceipt>
     {

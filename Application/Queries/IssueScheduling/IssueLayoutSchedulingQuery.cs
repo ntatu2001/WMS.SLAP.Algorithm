@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Application.DTOs.IssueResults;
+﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
 
-namespace SLAPScheduling.Application.Queries.IssueScheduling
+namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
 {
     public class IssueLayoutSchedulingQuery : IRequest<IEnumerable<LocationIDTO>>
     {

@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Algorithm.Utilities;
+﻿using WMS.SLAP.Algorithm.Algorithm.Utilities;
 
-namespace SLAPScheduling.Algorithm.Extensions
+namespace WMS.SLAP.Algorithm.Algorithm.Extensions
 {
     public static class PropertyExt
     {

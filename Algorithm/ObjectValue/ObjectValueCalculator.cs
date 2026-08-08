@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Algorithm.ObjectValue
+﻿namespace WMS.SLAP.Algorithm.Algorithm.ObjectValue
 {
     public static class ObjectValueCalculator
     {

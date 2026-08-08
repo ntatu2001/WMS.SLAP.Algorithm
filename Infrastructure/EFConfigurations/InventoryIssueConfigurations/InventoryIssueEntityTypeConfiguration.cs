@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.InventoryIssueConfigurations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.InventoryIssueConfigurations
 {
     public class InventoryIssueEntityTypeConfiguration : IEntityTypeConfiguration<InventoryIssue>
     {

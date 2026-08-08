@@ -2,7 +2,7 @@
 using System.Data;
 using System.Diagnostics;
 
-namespace SLAPScheduling.Algorithm.TabuSearch
+namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
 {
     public class TabuSearch
     {

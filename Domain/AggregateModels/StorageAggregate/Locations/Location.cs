@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Algorithm.Utilities;
+﻿using WMS.SLAP.Algorithm.Algorithm.Utilities;
 
-namespace SLAPScheduling.Domain.AggregateModels.StorageAggregate.Locations
+namespace WMS.SLAP.Algorithm.Domain.AggregateModels.StorageAggregate.Locations
 {
     public class Location : Entity, IAggregateRoot
     {

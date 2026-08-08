@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.IssueResults
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.IssueResults
 {
     public class IssueSubLotDetailIDTO
     {

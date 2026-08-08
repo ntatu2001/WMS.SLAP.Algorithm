@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.StorageConfigurations.Warehouses
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.StorageConfigurations.Warehouses
 {
     public class WarehousePropertyEntityTypeConfiguration : IEntityTypeConfiguration<WarehouseProperty>
     {

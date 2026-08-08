@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
-using SLAPScheduling.Domain.Enum;
+using WMS.SLAP.Algorithm.Domain.Enum;
 
-namespace SLAPScheduling.Algorithm.Utilities
+namespace WMS.SLAP.Algorithm.Algorithm.Utilities
 {
     public class Utility
     {

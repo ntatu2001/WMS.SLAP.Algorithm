@@ -1,5 +1,5 @@
-﻿using SLAPScheduling.Algorithm.DifferentialEvolutions;
-using Population = SLAPScheduling.Algorithm.DifferentialEvolutions.Population;
+﻿using WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions;
+using Population = WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions.Population;
 
 public class DifferentialEvolution
 {

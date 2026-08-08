@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.InterfaceRepositories.IWarehouse
+﻿namespace WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IWarehouse
 {
     public interface IWarehouseRepository
     {

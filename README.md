@@ -1,1 +1,1 @@
-# StorageLocationAssignmentProblem
+# WMS.SLAP.Algorithm

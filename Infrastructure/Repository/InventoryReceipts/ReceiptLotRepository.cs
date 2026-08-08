@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.Repository.InventoryReceipts
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.Repository.InventoryReceipts
 {
     public class ReceiptLotRepository : BaseRepository, IReceiptLotRepository
     {

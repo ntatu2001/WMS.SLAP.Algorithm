@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Application.DTOs.ReceiptResults;
+﻿using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
 
-namespace SLAPScheduling.Application.Queries.ReceiptScheduling
+namespace WMS.SLAP.Algorithm.Application.Queries.ReceiptScheduling
 {
     public class ReceiptDetailSchedulingQueryHandler : IRequestHandler<ReceiptDetailSchedulingQuery, IEnumerable<ReceiptSubLotDetailRDTO>>
     {

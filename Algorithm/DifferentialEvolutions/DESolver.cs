@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json;
-using SLAPScheduling.Domain.AggregateModels.InventoryReceiptAggregate;
+using WMS.SLAP.Algorithm.Domain.AggregateModels.InventoryReceiptAggregate;
 using System.Diagnostics;
 
-namespace SLAPScheduling.Algorithm.DifferentialEvolutions
+namespace WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions
 {
     public class DESolver
     {

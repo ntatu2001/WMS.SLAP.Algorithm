@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.ErrorNotifications.ErrorDetails
+﻿namespace WMS.SLAP.Algorithm.Application.ErrorNotifications.ErrorDetails
 {
     public class ExportedItemLotErrorDetail
     {

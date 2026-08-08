@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.MaterialAggregate.MaterialClasses
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.MaterialClasses
 {
     public class MaterialClass : Entity, IAggregateRoot
     {

@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.InventoryIssueAggregate
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.InventoryIssueAggregate
 {
     public class IssueSublot : Entity, IAggregateRoot
     {

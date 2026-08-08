@@ -1,9 +1,9 @@
-﻿using SLAPScheduling.Algorithm.DifferentialEvolutions;
-using SLAPScheduling.Algorithm.GeneticAlgorithms;
-using SLAPScheduling.Algorithm.TabuSearch;
-using SLAPScheduling.Algorithm.Utilities;
+﻿using WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions;
+using WMS.SLAP.Algorithm.Algorithm.GeneticAlgorithms;
+using WMS.SLAP.Algorithm.Algorithm.TabuSearch;
+using WMS.SLAP.Algorithm.Algorithm.Utilities;
 
-namespace SLAPScheduling.Infrastructure.Repository.Scheduling
+namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Scheduling
 {
     public class ReceiptSchedulingRepository : BaseRepository, IReceiptSchedulingRepository
     {

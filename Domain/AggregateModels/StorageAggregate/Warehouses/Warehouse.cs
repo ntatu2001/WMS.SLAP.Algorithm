@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.StorageAggregate.Warehouses
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.StorageAggregate.Warehouses
 {
     public class Warehouse : Entity, IAggregateRoot
     {

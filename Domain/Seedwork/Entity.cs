@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.Seedwork
+﻿namespace WMS.SLAP.Algorithm.Domain.Seedwork
 {
     public abstract class Entity
     {

@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Domain.InterfaceRepositories.IInventoryIssues;
+﻿using WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IInventoryIssues;
 
-namespace SLAPScheduling.Infrastructure.Repository.InventoryIssues
+namespace WMS.SLAP.Algorithm.Infrastructure.Repository.InventoryIssues
 {
     public class IssueLotRepository : BaseRepository, IIssueLotRepository
     {

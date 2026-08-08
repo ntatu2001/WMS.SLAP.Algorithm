@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Domain.AggregateModels.MaterialAggregate.MaterialLots;
+﻿using WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.MaterialLots;
 
-namespace SLAPScheduling.Algorithm.Helpers
+namespace WMS.SLAP.Algorithm.Algorithm.Helpers
 {
     public class IssueLotSplitter
     {

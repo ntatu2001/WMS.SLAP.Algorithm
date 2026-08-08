@@ -1,4 +1,4 @@
-namespace SLAPScheduling.Domain.AggregateModels.PartyAggregate.Employees
+namespace WMS.SLAP.Algorithm.Domain.AggregateModels.PartyAggregate.Employees
 {
     public class Employee : Entity, IAggregateRoot
     {

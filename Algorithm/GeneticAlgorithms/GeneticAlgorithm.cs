@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System.Diagnostics;
 
-namespace SLAPScheduling.Algorithm.GeneticAlgorithms
+namespace WMS.SLAP.Algorithm.Algorithm.GeneticAlgorithms
 {
     public class GeneticAlgorithms
     {

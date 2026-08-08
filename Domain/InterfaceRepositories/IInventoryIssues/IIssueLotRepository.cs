@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.InterfaceRepositories.IInventoryIssues
+﻿namespace WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IInventoryIssues
 {
     public interface IIssueLotRepository : IRepository<IssueLot>
     {

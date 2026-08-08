@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Serialization;
 
-namespace SLAPScheduling.Application.Exceptions
+namespace WMS.SLAP.Algorithm.Application.Exceptions
 {
     [Serializable]
     public class ExportedItemLotException : Exception

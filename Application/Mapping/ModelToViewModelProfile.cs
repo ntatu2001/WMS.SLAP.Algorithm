@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.Mapping
+﻿namespace WMS.SLAP.Algorithm.Application.Mapping
 {
     public class ModelToViewModelProfile : Profile
     {

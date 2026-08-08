@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Domain.InterfaceRepositories.IMaterial;
+﻿using WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IMaterial;
 
-namespace SLAPScheduling.Infrastructure.Repository.Materials
+namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Materials
 {
     public class MaterialPropertyRepository : BaseRepository, IMaterialPropertyRepository
     {

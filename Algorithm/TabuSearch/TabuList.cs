@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Domain.AggregateModels.StorageAggregate.Locations;
+﻿using WMS.SLAP.Algorithm.Domain.AggregateModels.StorageAggregate.Locations;
 
-namespace SLAPScheduling.Algorithm.TabuSearch
+namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
 {
     /// <summary>
     /// Tabu List is used for preventing the same solution to be selected in the next iteration.

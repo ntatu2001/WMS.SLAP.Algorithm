@@ -1,9 +1,9 @@
-﻿using SLAPScheduling.Application.DTOs.IssueResults;
-using SLAPScheduling.Application.DTOs.LocationDTOs;
-using SLAPScheduling.Application.DTOs.ReceiptResults;
-using SLAPScheduling.Application.Exceptions;
+﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
+using WMS.SLAP.Algorithm.Application.DTOs.LocationDTOs;
+using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
+using WMS.SLAP.Algorithm.Application.Exceptions;
 
-namespace SLAPScheduling.Application.Queries.IssueScheduling
+namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
 {
     public class IssueLayoutSchedulingQueryHandler : IRequestHandler<IssueLayoutSchedulingQuery, IEnumerable<LocationIDTO>>
     {

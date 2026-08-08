@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.PartyConfigurations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.PartyConfigurations
 {
     public class SupplierEntityTypeConfiguration : IEntityTypeConfiguration<Supplier> 
     {

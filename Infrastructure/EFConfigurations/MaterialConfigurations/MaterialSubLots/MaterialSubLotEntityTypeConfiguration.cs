@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.MaterialConfigurations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.MaterialConfigurations
 {
     public class MaterialSubLotEntityTypeConfiguration : IEntityTypeConfiguration<MaterialSubLot>
     {

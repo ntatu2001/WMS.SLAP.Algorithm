@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.ReceiptResults
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults
 {
     public class MaterialSubLotRDTO
     {

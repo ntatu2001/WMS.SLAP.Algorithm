@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.LocationDTOs
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.LocationDTOs
 {
     public class LocationPropertyDTO
     {

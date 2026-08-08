@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Algorithm.Utilities;
+﻿using WMS.SLAP.Algorithm.Algorithm.Utilities;
 
-namespace SLAPScheduling.Domain.AggregateModels.MaterialAggregate.Materials
+namespace WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.Materials
 {
     public class Material : Entity, IAggregateRoot
     {

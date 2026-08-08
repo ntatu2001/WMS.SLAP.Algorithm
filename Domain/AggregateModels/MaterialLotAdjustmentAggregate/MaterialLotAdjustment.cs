@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.MaterialLotAdjustmentAggregate
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialLotAdjustmentAggregate
 {
     public class MaterialLotAdjustment : Entity, IAggregateRoot 
     {

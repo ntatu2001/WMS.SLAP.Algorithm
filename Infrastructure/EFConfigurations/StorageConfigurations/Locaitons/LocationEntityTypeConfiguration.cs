@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.StorageConfigurations
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.StorageConfigurations
 {
     public class LocationEntityTypeConfiguration : IEntityTypeConfiguration<Location>
     {

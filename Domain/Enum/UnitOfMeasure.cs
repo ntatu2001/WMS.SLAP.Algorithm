@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.Enum
+﻿namespace WMS.SLAP.Algorithm.Domain.Enum
 {
     public enum UnitOfMeasure
     {

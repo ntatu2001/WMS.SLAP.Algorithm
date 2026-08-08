@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Algorithm.TabuSearch
+﻿namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
 {
     public class Solution : IEquatable<Solution>
     {

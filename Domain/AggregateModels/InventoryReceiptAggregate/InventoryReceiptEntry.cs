@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.InventoryReceiptAggregate
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.InventoryReceiptAggregate
 {
     public class InventoryReceiptEntry : Entity, IAggregateRoot
     {

@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure
+﻿namespace WMS.SLAP.Algorithm.Infrastructure
 {
     public class SLAPDbContext : DbContext, IUnitOfWork
     {

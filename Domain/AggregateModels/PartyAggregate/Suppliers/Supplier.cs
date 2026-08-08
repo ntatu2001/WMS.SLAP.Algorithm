@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.PartyAggregate.Suppliers
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.PartyAggregate.Suppliers
 {
     public class Supplier : Entity, IAggregateRoot
     {

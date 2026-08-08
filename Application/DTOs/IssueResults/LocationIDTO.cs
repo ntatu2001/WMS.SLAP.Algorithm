@@ -1,6 +1,6 @@
-﻿using SLAPScheduling.Application.DTOs.ReceiptResults;
+﻿using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
 
-namespace SLAPScheduling.Application.DTOs.IssueResults
+namespace WMS.SLAP.Algorithm.Application.DTOs.IssueResults
 {
     public class LocationIDTO
     {

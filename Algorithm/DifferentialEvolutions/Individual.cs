@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace SLAPScheduling.Algorithm.DifferentialEvolutions
+namespace WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions
 {
     public class Individual
     {

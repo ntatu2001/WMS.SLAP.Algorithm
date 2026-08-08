@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.InventoryReceiptDTOs
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.InventoryReceiptDTOs
 {
     public class ReceiptSubLotDTO
     {

@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.EFConfigurations.PartyConfigurations.People
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.EFConfigurations.PartyConfigurations.People
 {
     public class PersonPropertyEntityTypeConfiguration : IEntityTypeConfiguration<PersonProperty>
     {

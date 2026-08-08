@@ -1,7 +1,7 @@
-﻿using SLAPScheduling.Application.ErrorNotifications.ErrorDetails;
-using SLAPScheduling.Application.Exceptions;
+﻿using WMS.SLAP.Algorithm.Application.ErrorNotifications.ErrorDetails;
+using WMS.SLAP.Algorithm.Application.Exceptions;
 
-namespace SLAPScheduling.Application.ErrorNotifications
+namespace WMS.SLAP.Algorithm.Application.ErrorNotifications
 {
     public class ErrorResponse
     {

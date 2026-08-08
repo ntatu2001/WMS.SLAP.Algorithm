@@ -1,7 +1,7 @@
 ﻿using GAF;
-using SLAPScheduling.Algorithm.DifferentialEvolutions;
+using WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions;
 
-namespace SLAPScheduling.Algorithm.Extensions
+namespace WMS.SLAP.Algorithm.Algorithm.Extensions
 {
     public static class SolutionExt
     {

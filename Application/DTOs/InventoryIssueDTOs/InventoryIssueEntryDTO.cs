@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Application.DTOs.InventoryIssueDTOs
+﻿namespace WMS.SLAP.Algorithm.Application.DTOs.InventoryIssueDTOs
 {
     public class InventoryIssueEntryDTO
     {

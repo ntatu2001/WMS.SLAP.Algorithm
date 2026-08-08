@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Domain.AggregateModels.PartyAggregate.People
+﻿namespace WMS.SLAP.Algorithm.Domain.AggregateModels.PartyAggregate.People
 {
     public class PersonProperty : Entity, IAggregateRoot
     {

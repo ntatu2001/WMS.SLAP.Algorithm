@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Algorithm.DifferentialEvolutions
+﻿namespace WMS.SLAP.Algorithm.Algorithm.DifferentialEvolutions
 {
     public class Parameters
     {

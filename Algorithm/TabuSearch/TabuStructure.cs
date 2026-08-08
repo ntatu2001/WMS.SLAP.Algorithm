@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 
-namespace SLAPScheduling.Algorithm.TabuSearch
+namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
 {
     /// <summary>
     /// Tabu Structure is used for storing all Solutions and their object values in each iteration.

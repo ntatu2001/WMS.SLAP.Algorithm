@@ -1,4 +1,4 @@
-﻿namespace SLAPScheduling.Infrastructure.Repository.Materials
+﻿namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Materials
 {
     public class MaterialRepository : BaseRepository, IMaterialRepository
     {
