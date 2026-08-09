@@ -62,7 +62,8 @@ namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Scheduling
             UpdateMaterialForMaterialLots(materials, ref locations);
 
             // Retrieve list of available locations and set the values of penalty coefficients.
-            var availableLocations = GetAvailableLocations(locations, receiptLots);
+            var availableLocations = GetAvailableLocations(locations, receiptLots).ToList();
+            ValidateAvailableLocations(availableLocations, receiptLots);
             ConstraintsChecking.SetPenaltyCoefficientValues(availableLocations);
 
             var optimalLocations = new List<Location>();
@@ -201,6 +202,35 @@ namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Scheduling
             });
 
             return locations.Where(location => location.GetCurrentStoragePercentage() < 1.0 && location.GetStorageLevel() <= maxAcceptableLevel);
+        }
+
+        /// <summary>
+        /// Verify that every material in the pending receipt lots has at least one eligible location,
+        /// and that the algorithm has more than one available location to work with (Tabu Search needs
+        /// at least two locations to build neighbor-swap candidate solutions).
+        /// </summary>
+        /// <param name="availableLocations"></param>
+        /// <param name="receiptLots"></param>
+        /// <exception cref="Exception"></exception>
+        private void ValidateAvailableLocations(List<Location> availableLocations, List<ReceiptLot> receiptLots)
+        {
+            var materialsWithoutLocation = receiptLots
+                .Select(lot => lot.material)
+                .Where(material => material is not null)
+                .DistinctBy(material => material.materialId)
+                .Where(material => !availableLocations.Any(location => location.GetStorageLevel() <= material.GetLimitStorageLevel()))
+                .Select(material => material.materialId)
+                .ToList();
+
+            if (materialsWithoutLocation.Count > 0)
+            {
+                throw new Exception($"Không có vị trí lưu trữ phù hợp cho material {string.Join(", ", materialsWithoutLocation)}. Vui lòng kiểm tra property StorageLevel của material và cấu hình vị trí trong kho.");
+            }
+
+            if (availableLocations.Count < 2)
+            {
+                throw new Exception("Không đủ vị trí lưu trữ khả dụng để thực hiện thuật toán xếp kho (cần tối thiểu 2 vị trí).");
+            }
         }
 
         #endregion

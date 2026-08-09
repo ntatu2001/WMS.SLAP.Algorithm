@@ -70,6 +70,11 @@ namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
         /// <returns></returns>
         public (Solution Solution, double ObjectValue) GetBestSolution()
         {
+            if (solutionValues.Count == 0)
+            {
+                throw new InvalidOperationException("Không thể tạo giải pháp cho Tabu Search - không đủ vị trí lưu trữ khả dụng để tạo các giải pháp ứng viên.");
+            }
+
             var bestSolution = solutionValues.Aggregate((l, r) => l.Value < r.Value ? l : r);
             return (bestSolution.Key, bestSolution.Value);
         }
@@ -81,7 +86,12 @@ namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
         /// <returns></returns>
         public (Solution Solution, double ObjectValue) GetOtherBestSolution(TabuList tabuList)
         {
-            var remainSolutions = solutionValues.Where(x => !tabuList.IsExist(x.Key));
+            var remainSolutions = solutionValues.Where(x => !tabuList.IsExist(x.Key)).ToList();
+            if (remainSolutions.Count == 0)
+            {
+                throw new InvalidOperationException("Không thể tạo giải pháp cho Tabu Search - không đủ vị trí lưu trữ khả dụng để tạo các giải pháp ứng viên.");
+            }
+
             var bestSolution = remainSolutions.Aggregate((l, r) => l.Value < r.Value ? l : r);
             return (bestSolution.Key, bestSolution.Value);
         }
