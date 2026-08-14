@@ -11,7 +11,7 @@
 
             builder.Ignore(s => s.material);
             
-            builder.Property(s => s.issueLotStatus)
+            builder.Property(s => s.lotStatus)
                 .HasConversion(
                     v => v.ToString(),
                     v => (LotStatus)Enum.Parse(typeof(LotStatus), v))

@@ -8,7 +8,7 @@
         public double requestedQuantity { get; set; }
         public List<IssueSublot> issueSublots { get; set; }
         public Material material { get; set; }
-        public LotStatus issueLotStatus { get; set; }
+        public LotStatus lotStatus { get; set; }
 
         [ForeignKey("materialId")]
         public string materialLotId { get; set; }
@@ -18,11 +18,11 @@
         public string inventoryIssueEntryId { get; set; }
         public InventoryIssueEntry inventoryIssueEntry { get; set; }
 
-        public IssueLot(string issueLotId, double requestedQuantity, LotStatus issueLotStatus, string materialLotId, string inventoryIssueEntryId)
+        public IssueLot(string issueLotId, double requestedQuantity, LotStatus lotStatus, string materialLotId, string inventoryIssueEntryId)
         {
             this.issueLotId = issueLotId;
             this.requestedQuantity = requestedQuantity;
-            this.issueLotStatus = issueLotStatus;
+            this.lotStatus = lotStatus;
             this.materialLotId = materialLotId;
             this.inventoryIssueEntryId = inventoryIssueEntryId;
             this.issueSublots = new List<IssueSublot>();

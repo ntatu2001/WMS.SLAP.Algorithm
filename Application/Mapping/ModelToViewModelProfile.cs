@@ -83,7 +83,7 @@
         {
             CreateMap<IssueLot, IssueLotDTO>()
                 .ForMember(s => s.IssueSublots, s => s.MapFrom(s => s.issueSublots))
-                .ForMember(s => s.IssueLotStatus, s => s.MapFrom(s => s.issueLotStatus.ToString()));
+                .ForMember(s => s.IssueLotStatus, s => s.MapFrom(s => s.lotStatus.ToString()));
         }
 
         public void MapInventoryIssueEntryViewModel()

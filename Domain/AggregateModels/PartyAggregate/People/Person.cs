@@ -8,7 +8,6 @@
         public string personName { get; set; }
         public EmployeeType role { get; set; }
 
-        public List<InventoryIssue> inventoryIssues { get; set; }
         public List<MaterialLotAdjustment> materialLotAdjustments { get; set; }
         public List<PersonProperty> properties { get; set; }
 

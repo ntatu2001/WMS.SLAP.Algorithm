@@ -9,6 +9,7 @@ namespace WMS.SLAP.Algorithm.Domain.AggregateModels.PartyAggregate.Employees
         public string employeeClassId { get; set; }
 
         public List<InventoryReceipt> inventoryReceipts { get; set; }
+        public List<InventoryIssue> inventoryIssues { get; set; }
 
         public Employee(string employeeId, string employeeName, string employeeClassId)
         {

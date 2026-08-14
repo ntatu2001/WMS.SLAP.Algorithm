@@ -12,9 +12,9 @@
         public string customerId { get; set; }
         public Customer customer { get; set; }
 
-        [ForeignKey("personId")]
-        public string personId { get; set; }
-        public Person issuedBy { get; set; }
+        [ForeignKey("employeeId")]
+        public string employeeId { get; set; }
+        public Employee issuedBy { get; set; }
 
         [ForeignKey("warehouseId")]
         public string warehouseId { get; set; }
@@ -26,13 +26,13 @@
         {
         }
 
-        public InventoryIssue(string inventoryIssueId, DateTime issueDate, IssueStatus issueStatus, string customerId, string personId, string warehouseId)
+        public InventoryIssue(string inventoryIssueId, DateTime issueDate, IssueStatus issueStatus, string customerId, string employeeId, string warehouseId)
         {
             this.inventoryIssueId = inventoryIssueId;
             this.issueDate = issueDate;
             this.issueStatus = issueStatus;
             this.customerId = customerId;
-            this.personId = personId;
+            this.employeeId = employeeId;
             this.warehouseId = warehouseId;
             this.entries = new List<InventoryIssueEntry>();
         }

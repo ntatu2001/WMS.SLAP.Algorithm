@@ -83,7 +83,7 @@
                                         .ThenInclude(x => x.properties)
                                  .Include(x => x.inventoryIssueEntry)
                                      .ThenInclude(x => x.inventoryIssue)
-                                 .Where(x => x.issueLotStatus == lotStatus && x.inventoryIssueEntry.inventoryIssue.warehouseId == warehouseId)
+                                 .Where(x => x.lotStatus == lotStatus && x.inventoryIssueEntry.inventoryIssue.warehouseId == warehouseId)
                                  .ToListAsync();
         }
     }

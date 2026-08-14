@@ -41,6 +41,8 @@ namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Scheduling
 
             UpdateMaterialForReceiptLots(materials, ref receiptLots);
 
+            ValidateReceiptLotMaterialsForSplitting(receiptLots, warehouse);
+
             // Split receipt lots to multiple receipt sublots based on location volume.
             var receiptSubLots = new List<ReceiptSublot>();
             using (var receiptLotSplitter = new ReceiptLotSplitter(receiptLots, warehouse))
@@ -202,6 +204,43 @@ namespace WMS.SLAP.Algorithm.Infrastructure.Repository.Scheduling
             });
 
             return locations.Where(location => location.GetCurrentStoragePercentage() < 1.0 && location.GetStorageLevel() <= maxAcceptableLevel);
+        }
+
+        /// <summary>
+        /// Verify that the warehouse's location volume and every material's PacketSize/PacketVolume
+        /// are valid before splitting receipt lots into sublots. Without this check, a material missing
+        /// these properties silently produces zero sublots (packetQuantityPerLocation = 0) instead of
+        /// an error, which later surfaces as a misleading "No result" exception.
+        /// </summary>
+        /// <param name="receiptLots"></param>
+        /// <param name="warehouse"></param>
+        /// <exception cref="Exception"></exception>
+        private void ValidateReceiptLotMaterialsForSplitting(List<ReceiptLot> receiptLots, Warehouse warehouse)
+        {
+            var locationVolume = warehouse?.locations?.Count > 0 ? warehouse.GetLocationVolume() : 0;
+            if (locationVolume <= 0)
+            {
+                throw new Exception($"Không thể xác định thể tích vị trí lưu trữ của kho {warehouse?.warehouseId}. Vui lòng kiểm tra property Length/Width/Height của các location trong kho.");
+            }
+
+            var invalidMaterials = receiptLots
+                .Select(lot => lot.material)
+                .Where(material => material is not null)
+                .DistinctBy(material => material.materialId)
+                .Select(material => new
+                {
+                    material.materialId,
+                    PacketSize = material.GetPacketSize(),
+                    PacketVolume = material.GetPacketVolume()
+                })
+                .Where(x => x.PacketSize <= 0 || x.PacketVolume <= 0)
+                .ToList();
+
+            if (invalidMaterials.Count > 0)
+            {
+                var details = string.Join(", ", invalidMaterials.Select(x => $"{x.materialId} (PacketSize={x.PacketSize}, PacketVolume={x.PacketVolume})"));
+                throw new Exception($"Không thể tách lô hàng vì các material sau thiếu hoặc có giá trị PacketSize/PacketVolume không hợp lệ: {details}. Vui lòng kiểm tra property PacketSize và VolumePacket (hoặc Length/Width/Height) của material.");
+            }
         }
 
         /// <summary>

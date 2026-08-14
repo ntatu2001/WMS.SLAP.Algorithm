@@ -23,7 +23,7 @@
 
             builder.HasOne(s => s.issuedBy)
                 .WithMany(s => s.inventoryIssues)
-                .HasForeignKey(s => s.personId)
+                .HasForeignKey(s => s.employeeId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
 
