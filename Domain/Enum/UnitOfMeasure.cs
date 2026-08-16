@@ -69,6 +69,7 @@
         KIT,
         CHAI,
         PCS,
-        YARD
+        YARD,
+        SET
     }
 }
