@@ -16,6 +16,16 @@
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(s => s.receiptEntries)
+                .WithOne()
+                .HasForeignKey(s => s.materialId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasMany(s => s.issueEntries)
+                .WithOne()
+                .HasForeignKey(s => s.materialId)
+                .OnDelete(DeleteBehavior.Restrict);
+
 
         }
     }

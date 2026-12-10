@@ -6,11 +6,15 @@
         {
 
             builder.HasKey(s => s.receiptSublotId);
+            builder.ToTable("ReceiptSubLots");
+            builder.Property(s => s.receiptSublotId)
+                .HasColumnName("ReceiptSubLotId");
 
             builder.Property(s => s.importedQuantity)
                 .IsRequired();
 
             builder.Property(s => s.subLotStatus)
+                .HasColumnName("LotStatus")
                 .HasConversion(
                     v => v.ToString(),
                     v => (LotStatus)Enum.Parse(typeof(LotStatus), v))

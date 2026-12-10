@@ -5,6 +5,8 @@
         public void Configure(EntityTypeBuilder<MaterialClass> builder)
         {
             builder.HasKey(b => b.materialClassId);
+            builder.Property(b => b.className)
+                .HasColumnName("MaterialClassName");
 
             builder.Property(b => b.className)
                 .IsRequired()
