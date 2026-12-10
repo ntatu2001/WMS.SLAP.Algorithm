@@ -6,6 +6,11 @@
         {
 
             builder.HasKey(s => s.issueSublotId);
+            builder.ToTable("IssueSubLots");
+            builder.Property(s => s.issueSublotId)
+                .HasColumnName("IssueSubLotId");
+            builder.Property(s => s.sublotId)
+                .HasColumnName("MaterialSubLotId");
 
             builder.Property(s => s.requestedQuantity)
                 .IsRequired();

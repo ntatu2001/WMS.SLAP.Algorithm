@@ -1,4 +1,6 @@
-﻿namespace WMS.SLAP.Algorithm.Infrastructure
+﻿using Microsoft.EntityFrameworkCore.Metadata;
+
+namespace WMS.SLAP.Algorithm.Infrastructure
 {
     public class SLAPDbContext : DbContext, IUnitOfWork
     {
@@ -99,6 +101,30 @@
             modelBuilder.ApplyConfiguration(new MaterialLotAdjustmentEntityTypeConfiguration());
 
             base.OnModelCreating(modelBuilder);
+
+            ApplyPostgreSqlConventions(modelBuilder);
+        }
+
+        /// <summary>
+        /// PostgreSQL identifiers are case-sensitive and the database uses PascalCase columns,
+        /// so map every property which has no explicit column name to its PascalCase form.
+        /// </summary>
+        private static void ApplyPostgreSqlConventions(ModelBuilder modelBuilder)
+        {
+            var properties = modelBuilder.Model.GetEntityTypes().SelectMany(x => x.GetProperties());
+            foreach (var property in properties)
+            {
+                if (property.FindAnnotation(RelationalAnnotationNames.ColumnName) is null)
+                {
+                    property.SetColumnName(char.ToUpperInvariant(property.Name[0]) + property.Name[1..]);
+                }
+
+                // The date columns do not store the time zone
+                if (property.ClrType == typeof(DateTime) || property.ClrType == typeof(DateTime?))
+                {
+                    property.SetColumnType("timestamp without time zone");
+                }
+            }
         }
 
         public async Task<bool> SaveEntitiesAsync(CancellationToken cancellationToken = default)

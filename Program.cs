@@ -12,11 +12,16 @@ namespace WMS.SLAP.Algorithm
 
             // Add services to the container.
             // Add the connection EmployeeType to the container
+            // Supplied by user secrets in development and by the ConnectionStrings__DefaultConnection variable in production
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+            }
 
             // Add the DbContext to the container with the connection EmployeeType
             builder.Services.AddDbContext<SLAPDbContext>(options =>
-                options.UseSqlServer(connectionString, b => b.MigrationsAssembly("WMS.SLAP.Algorithm")));
+                options.UseNpgsql(connectionString, b => b.MigrationsAssembly("WMS.SLAP.Algorithm")));
 
 
             // Register the AutoMapper services with the assembly
