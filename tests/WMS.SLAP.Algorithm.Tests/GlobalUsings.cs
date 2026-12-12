@@ -1,0 +1,9 @@
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.InventoryIssueAggregate;
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.InventoryReceiptAggregate;
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.MaterialLots;
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.Materials;
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.MaterialSubLots;
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.StorageAggregate.Locations;
+global using WMS.SLAP.Algorithm.Domain.AggregateModels.StorageAggregate.Warehouses;
+global using WMS.SLAP.Algorithm.Domain.Enum;
+global using WMS.SLAP.Algorithm.Tests.Support;

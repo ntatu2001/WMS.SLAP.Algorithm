@@ -14,7 +14,7 @@ namespace WMS.SLAP.Algorithm.Application.Controllers
         }
 
         [HttpGet("GetIssueLayoutScheduling")]
-        public async Task<IEnumerable<LocationIDTO>> GetReceiptScheduling(string warehouseId = "BB01")
+        public async Task<IEnumerable<LocationIDTO>> GetIssueLayoutScheduling(string warehouseId = "BB01")
         {
             var query = new IssueLayoutSchedulingQuery(warehouseId);
 

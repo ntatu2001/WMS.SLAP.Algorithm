@@ -1,6 +1,8 @@
 using WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IInventoryIssues;
 using WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IMaterial;
 using WMS.SLAP.Algorithm.Infrastructure.Repository.InventoryIssues;
+using WMS.SLAP.Algorithm.Algorithm.Core;
+using WMS.SLAP.Algorithm.Application.ErrorNotifications;
 
 namespace WMS.SLAP.Algorithm
 {
@@ -28,6 +30,13 @@ namespace WMS.SLAP.Algorithm
             builder.Services.AddAutoMapper(typeof(ModelToViewModelProfile).Assembly);
             builder.Services.AddMediatR(config => config.RegisterServicesFromAssemblies(AppDomain.CurrentDomain.GetAssemblies()));
 
+            // Solver tuning (time budget, iterations, population sizes): section "SlapAlgorithm" of appsettings.json
+            builder.Services.Configure<AlgorithmOptions>(builder.Configuration.GetSection(AlgorithmOptions.SectionName));
+
+            // Map exceptions to JSON error responses (400 invalid input, 404 not found, 500 unexpected)
+            builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+            builder.Services.AddProblemDetails();
+
             builder.Services.AddScoped<IReceiptSchedulingRepository, ReceiptSchedulingRepository>();
             builder.Services.AddScoped<IIssueSchedulingRepository, IssueSchedulingRepository>();
             builder.Services.AddScoped<ILocationRepository, LocationRepository>();
@@ -50,6 +59,8 @@ namespace WMS.SLAP.Algorithm
             });
 
             var app = builder.Build();
+
+            app.UseExceptionHandler();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

@@ -1,7 +1,9 @@
-﻿namespace WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IScheduling
+﻿using WMS.SLAP.Algorithm.Algorithm.Core;
+
+namespace WMS.SLAP.Algorithm.Domain.InterfaceRepositories.IScheduling
 {
     public interface IIssueSchedulingRepository
     {
-        Task<List<(IssueSublot SubLot, double StoragePercentage)>> Execute(string warehouseId);
+        Task<IssueAllocationResult> Execute(string warehouseId);
     }
 }
