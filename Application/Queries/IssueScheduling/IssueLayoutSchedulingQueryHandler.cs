@@ -1,9 +1,8 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
-using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
 {
-    public class IssueLayoutSchedulingQueryHandler : IRequestHandler<IssueLayoutSchedulingQuery, SchedulingResultDTO<LocationIDTO>>
+    public class IssueLayoutSchedulingQueryHandler : IRequestHandler<IssueLayoutSchedulingQuery, IEnumerable<LocationIDTO>>
     {
         private readonly IIssueSchedulingRepository _schedulingRepository;
 
@@ -12,10 +11,11 @@ namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
             _schedulingRepository = schedulingRepository;
         }
 
-        public async Task<SchedulingResultDTO<LocationIDTO>> Handle(IssueLayoutSchedulingQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<LocationIDTO>> Handle(IssueLayoutSchedulingQuery request, CancellationToken cancellationToken)
         {
             // The scheduling run already loaded the warehouse locations with their stock: reuse them.
             var result = await _schedulingRepository.Execute(request.WarehouseId);
+            SchedulingResultGuard.EnsureComplete(result);
 
             var subLotsByLocation = result.Allocated
                 .GroupBy(x => x.SubLot.GetLocationId(), StringComparer.OrdinalIgnoreCase)
@@ -69,7 +69,7 @@ namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
                                                    issueSubLots: issueSubLotIDTOs));
             }
 
-            return SchedulingResultDTO<LocationIDTO>.From(result, locationIDTOs);
+            return locationIDTOs;
         }
     }
 }

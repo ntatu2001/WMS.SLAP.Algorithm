@@ -1,9 +1,8 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
-using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
 {
-    public class IssueDetailSchedulingQueryHandler : IRequestHandler<IssueDetailSchedulingQuery, SchedulingResultDTO<IssueSubLotDetailIDTO>>
+    public class IssueDetailSchedulingQueryHandler : IRequestHandler<IssueDetailSchedulingQuery, IEnumerable<IssueSubLotDetailIDTO>>
     {
         private readonly IIssueSchedulingRepository _schedulingRepository;
 
@@ -12,9 +11,10 @@ namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
             _schedulingRepository = schedulingRepository;
         }
 
-        public async Task<SchedulingResultDTO<IssueSubLotDetailIDTO>> Handle(IssueDetailSchedulingQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<IssueSubLotDetailIDTO>> Handle(IssueDetailSchedulingQuery request, CancellationToken cancellationToken)
         {
             var result = await _schedulingRepository.Execute(request.WarehouseId);
+            SchedulingResultGuard.EnsureComplete(result);
 
             var items = result.Allocated.Select(x => new IssueSubLotDetailIDTO(issueSublotId: x.SubLot.issueSublotId,
                                                                                materialId: x.SubLot.GetMaterialId(),
@@ -27,7 +27,7 @@ namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
                                                                                issueLotId: x.SubLot.GetIssueLotId()))
                                         .ToList();
 
-            return SchedulingResultDTO<IssueSubLotDetailIDTO>.From(result, items);
+            return items;
         }
     }
 }

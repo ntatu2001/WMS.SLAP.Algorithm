@@ -1,5 +1,4 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
-using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Controllers
 {
@@ -15,7 +14,7 @@ namespace WMS.SLAP.Algorithm.Application.Controllers
         }
 
         [HttpGet("GetReceiptLayoutScheduling")]
-        public async Task<SchedulingResultDTO<LocationRDTO>> GetReceiptLayoutScheduling(string warehouseId = "BB01", string algorithmType = "TabuSearch")
+        public async Task<IEnumerable<LocationRDTO>> GetReceiptLayoutScheduling(string warehouseId = "BB01", string algorithmType = "TabuSearch")
         {
             var query = new ReceiptLayoutSchedulingQuery(warehouseId, algorithmType);
 
@@ -23,7 +22,7 @@ namespace WMS.SLAP.Algorithm.Application.Controllers
         }
 
         [HttpGet("GetReceiptDetailScheduling")]
-        public async Task<SchedulingResultDTO<ReceiptSubLotDetailRDTO>> GetReceiptDetailScheduling(string warehouseId = "BB01", string algorithmType = "TabuSearch")
+        public async Task<IEnumerable<ReceiptSubLotDetailRDTO>> GetReceiptDetailScheduling(string warehouseId = "BB01", string algorithmType = "TabuSearch")
         {
             var query = new ReceiptDetailSchedulingQuery(warehouseId, algorithmType);
 

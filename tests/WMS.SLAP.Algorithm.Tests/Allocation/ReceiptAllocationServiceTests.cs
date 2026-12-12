@@ -19,6 +19,22 @@ namespace WMS.SLAP.Algorithm.Tests.Allocation
 
         [Theory]
         [MemberData(nameof(AllAlgorithms))]
+        public void When_room_runs_out_the_slow_movers_are_left_out(AlgorithmType algorithm)
+        {
+            // A flat penalty per unassigned sublot made the solvers drop the fast movers, whose placement costs most.
+            var builder = new TestWarehouseBuilder().WithLocations(1, 2, 2);
+            builder.AddReceiptLot("L-FAST", builder.AddMaterial("FAST", tp: 90), 3 * Full);
+            builder.AddReceiptLot("L-SLOW", builder.AddMaterial("SLOW", tp: 1), 3 * Full);
+
+            var result = Allocate(builder, algorithm);
+
+            Assert.Equal(4, result.Allocated.Count);
+            Assert.Equal(3, result.Allocated.Count(x => x.SubLot.receiptLotId == "L-FAST"));
+            Assert.All(result.Unallocated, u => Assert.Equal("L-SLOW", u.LotId));
+        }
+
+        [Theory]
+        [MemberData(nameof(AllAlgorithms))]
         public void Never_overfills_partly_filled_locations(AlgorithmType algorithm)
         {
             // R2: before, full-location sublots were placed into partly filled locations (penalty only).

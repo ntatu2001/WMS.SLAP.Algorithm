@@ -52,7 +52,8 @@ namespace WMS.SLAP.Algorithm.Algorithm.Allocation
                 if (reason is null)
                     validLots.Add(lot);
                 else
-                    unallocated.Add(new UnallocatedItem(string.Empty, lot.receiptLotId, GetMaterialId(lot), lot.importedQuantity, reason));
+                    unallocated.Add(new UnallocatedItem(string.Empty, lot.receiptLotId, GetMaterialId(lot), lot.importedQuantity, reason,
+                                                        lot.material?.materialName ?? string.Empty));
             }
 
             var subLots = new ReceiptLotSplitter(validLots, standardVolume).GetReceiptSubLots().ToList();
@@ -81,7 +82,8 @@ namespace WMS.SLAP.Algorithm.Algorithm.Allocation
                 {
                     var subLot = subLots[i];
                     unallocated.Add(new UnallocatedItem(subLot.receiptSublotId, subLot.receiptLotId, subLot.GetMaterialId(),
-                                                        subLot.importedQuantity, problem.DescribeUnassigned(i)));
+                                                        subLot.importedQuantity, problem.DescribeUnassigned(i),
+                                                        subLot.GetMaterialName() ?? string.Empty));
                     continue;
                 }
 

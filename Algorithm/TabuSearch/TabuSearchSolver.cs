@@ -46,7 +46,7 @@ namespace WMS.SLAP.Algorithm.Algorithm.TabuSearch
                 tabuUntil[(long)subLot * n + location] = iteration + baseTenure + random.Next(baseTenure / 2 + 1);
 
             double CostOf(int subLot, int location) =>
-                location == AssignmentProblem.Unassigned ? problem.UnassignedPenalty : problem.Cost(subLot, location);
+                location == AssignmentProblem.Unassigned ? problem.UnassignedCost(subLot) : problem.Cost(subLot, location);
 
             int iterationsWithoutImprovement = 0;
             for (int iteration = 0; iteration < options.TabuMaxIterations && k > 0; iteration++)

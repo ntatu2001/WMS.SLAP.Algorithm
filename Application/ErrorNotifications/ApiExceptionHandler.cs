@@ -23,7 +23,7 @@ namespace WMS.SLAP.Algorithm.Application.ErrorNotifications
         {
             (int status, ErrorResponse body) = exception switch
             {
-                SchedulingException ex => (StatusCodes.Status400BadRequest, new ErrorResponse(ex.Code, ex.Message, string.Empty)),
+                SchedulingException ex => (StatusCodes.Status400BadRequest, new ErrorResponse(ex.Code, ex.Message, ex.Detail ?? string.Empty)),
                 EntityNotFoundException ex => (StatusCodes.Status404NotFound, new ErrorResponse(ex)),
                 _ => (StatusCodes.Status500InternalServerError, new ErrorResponse(
                         "Unexpected",

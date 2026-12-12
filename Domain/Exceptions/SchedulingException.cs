@@ -8,9 +8,13 @@ namespace WMS.SLAP.Algorithm.Domain.Exceptions
     {
         public string Code { get; }
 
-        public SchedulingException(string code, string message) : base(message)
+        /// <summary>Optional structured detail returned with the error (e.g. the lots that were not allocated).</summary>
+        public object? Detail { get; }
+
+        public SchedulingException(string code, string message, object? detail = null) : base(message)
         {
             Code = code;
+            Detail = detail;
         }
     }
 }

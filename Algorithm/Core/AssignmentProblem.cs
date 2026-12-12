@@ -44,10 +44,20 @@ namespace WMS.SLAP.Algorithm.Algorithm.Core
         public int[] CandidatePool { get; }
 
         /// <summary>
-        /// Cost charged for each sublot left unassigned. Larger than any total assignment cost,
-        /// so every solver prefers assigning one more sublot over any cost saving.
+        /// Largest cost charged for leaving a sublot unassigned (see <see cref="UnassignedCost"/>).
         /// </summary>
         public double UnassignedPenalty { get; }
+
+        private readonly double _unassignedBase;
+        private readonly double _unassignedPerRatio;
+
+        /// <summary>
+        /// Cost charged for leaving sublot <paramref name="subLot"/> unassigned: a base larger than any
+        /// difference in assignment cost, so solvers first assign as many sublots as possible, plus a
+        /// term proportional to the movement ratio, so that when room runs out the slow movers are the
+        /// ones left out (not the fast movers, which a flat penalty would drop first because they cost most).
+        /// </summary>
+        public double UnassignedCost(int subLot) => _unassignedBase + Math.Max(0, MovementRatio[subLot]) * _unassignedPerRatio;
 
         private AssignmentProblem(IReadOnlyList<ReceiptSublot> subLots, IReadOnlyList<Location> locations, int minCandidatesPerSubLot)
         {
@@ -124,7 +134,13 @@ namespace WMS.SLAP.Algorithm.Algorithm.Core
             CandidatePool = pool.OrderBy(j => Distance[j]).ThenBy(j => j).ToArray();
 
             double maxDistance = CandidatePool.Length > 0 ? CandidatePool.Max(j => Distance[j]) : 0;
-            UnassignedPenalty = MovementRatio.Sum(r => Math.Max(0, r)) * maxDistance + 1.0;
+            double totalRatio = MovementRatio.Sum(r => Math.Max(0, r));
+            double maxRatio = MovementRatio.Length > 0 ? MovementRatio.Max(r => Math.Max(0, r)) : 0;
+            _unassignedPerRatio = maxDistance + 1.0;
+            // Exceeds any change in assignment cost (<= totalRatio x maxDistance) plus any change in the
+            // ratio terms (<= totalRatio x (maxDistance + 1)), so one more assigned sublot always wins.
+            _unassignedBase = totalRatio * (2 * maxDistance + 1.0) + 1.0;
+            UnassignedPenalty = _unassignedBase + maxRatio * _unassignedPerRatio;
         }
 
         /// <summary>
@@ -178,7 +194,7 @@ namespace WMS.SLAP.Algorithm.Algorithm.Core
         {
             double total = 0;
             for (int i = 0; i < locationOf.Length; i++)
-                total += locationOf[i] == Unassigned ? UnassignedPenalty : Cost(i, locationOf[i]);
+                total += locationOf[i] == Unassigned ? UnassignedCost(i) : Cost(i, locationOf[i]);
 
             return total;
         }

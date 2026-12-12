@@ -45,18 +45,21 @@ namespace WMS.SLAP.Algorithm.Algorithm.Allocation
             {
                 var materialLot = issueLot.materialLot;
                 string materialId = materialLot?.materialId ?? issueLot.inventoryIssueEntry?.materialId ?? string.Empty;
+                string materialName = issueLot.material?.materialName ?? materialLot?.material?.materialName ?? string.Empty;
 
                 if (materialLot is null)
                 {
                     unallocated.Add(new UnallocatedItem(string.Empty, issueLot.issueLotId, materialId, issueLot.requestedQuantity,
-                        $"Lô xuất không gắn với lô hàng tồn kho nào (materialLotId = '{issueLot.materialLotId}')."));
+                        $"Lô xuất không gắn với lô hàng tồn kho nào (materialLotId = '{issueLot.materialLotId}').",
+                        materialName));
                     continue;
                 }
 
                 if (issueLot.requestedQuantity <= 0)
                 {
                     unallocated.Add(new UnallocatedItem(string.Empty, issueLot.issueLotId, materialId, issueLot.requestedQuantity,
-                        $"Số lượng yêu cầu không hợp lệ ({issueLot.requestedQuantity})."));
+                        $"Số lượng yêu cầu không hợp lệ ({issueLot.requestedQuantity}).",
+                        materialName));
                     continue;
                 }
 
@@ -74,7 +77,8 @@ namespace WMS.SLAP.Algorithm.Algorithm.Allocation
                 {
                     unallocated.Add(new UnallocatedItem(string.Empty, issueLot.issueLotId, materialId, issueLot.requestedQuantity,
                         $"Tồn kho lô {materialLot.lotNumber} trong kho {warehouseId} không đủ: yêu cầu {issueLot.requestedQuantity}, " +
-                        $"còn khả dụng {available} (thiếu {issueLot.requestedQuantity - available})."));
+                        $"còn khả dụng {available} (thiếu {issueLot.requestedQuantity - available}).",
+                        materialName));
                     continue;
                 }
 

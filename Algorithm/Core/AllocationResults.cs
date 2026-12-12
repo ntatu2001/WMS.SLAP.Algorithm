@@ -4,7 +4,8 @@ namespace WMS.SLAP.Algorithm.Algorithm.Core
     /// A sublot or lot that could not be allocated, with the reason shown to the user.
     /// SubLotId is empty when the whole lot was rejected before it was split into sublots.
     /// </summary>
-    public record UnallocatedItem(string SubLotId, string LotId, string MaterialId, double Quantity, string Reason);
+    public record UnallocatedItem(string SubLotId, string LotId, string MaterialId, double Quantity, string Reason,
+                                  string MaterialName = "");
 
     /// <summary>
     /// Result of allocating storage locations to pending receipt lots.

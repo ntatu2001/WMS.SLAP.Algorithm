@@ -1,9 +1,8 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
-using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Queries.ReceiptScheduling
 {
-    public class ReceiptLayoutSchedulingQueryHandler : IRequestHandler<ReceiptLayoutSchedulingQuery, SchedulingResultDTO<LocationRDTO>>
+    public class ReceiptLayoutSchedulingQueryHandler : IRequestHandler<ReceiptLayoutSchedulingQuery, IEnumerable<LocationRDTO>>
     {
         private readonly IReceiptSchedulingRepository _schedulingRepository;
 
@@ -12,12 +11,13 @@ namespace WMS.SLAP.Algorithm.Application.Queries.ReceiptScheduling
             _schedulingRepository = schedulingRepository;
         }
 
-        public async Task<SchedulingResultDTO<LocationRDTO>> Handle(ReceiptLayoutSchedulingQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<LocationRDTO>> Handle(ReceiptLayoutSchedulingQuery request, CancellationToken cancellationToken)
         {
             var algorithmType = AlgorithmTypeParser.Parse(request.AlgorithmType);
 
             // The scheduling run already loaded the warehouse locations with their stock: reuse them.
             var result = await _schedulingRepository.Execute(request.WarehouseId, algorithmType);
+            SchedulingResultGuard.EnsureComplete(result);
 
             var subLotsByLocation = result.Allocated
                 .GroupBy(x => x.SubLot.locationId, StringComparer.OrdinalIgnoreCase)
@@ -56,7 +56,7 @@ namespace WMS.SLAP.Algorithm.Application.Queries.ReceiptScheduling
                                                    receiptSubLots: receiptSubLotRDTOs));
             }
 
-            return SchedulingResultDTO<LocationRDTO>.From(result, locationRDTOs);
+            return locationRDTOs;
         }
     }
 }

@@ -9,8 +9,8 @@ namespace WMS.SLAP.Algorithm.Algorithm.Hungarian
     /// number of sublots and P the candidate pool size.
     ///
     /// Columns: the P candidate locations, plus one "leave unassigned" column per sublot priced at
-    /// <see cref="AssignmentProblem.UnassignedPenalty"/>. When there is not enough room, the solver
-    /// therefore leaves out as few sublots as possible and minimises the cost of the rest.
+    /// <see cref="AssignmentProblem.UnassignedCost"/>. When there is not enough room, the solver
+    /// therefore leaves out as few sublots as possible, preferring the slow movers, and minimises the cost of the rest.
     /// </summary>
     public class HungarianSolver : ISlapSolver
     {
@@ -34,7 +34,7 @@ namespace WMS.SLAP.Algorithm.Algorithm.Hungarian
                 double CostAt(int row, int column)
                 {
                     if (column >= p)
-                        return problem.UnassignedPenalty;
+                        return problem.UnassignedCost(row);
 
                     int location = pool[column];
                     return problem.IsFeasible(row, location) ? problem.Cost(row, location) : forbidden;
