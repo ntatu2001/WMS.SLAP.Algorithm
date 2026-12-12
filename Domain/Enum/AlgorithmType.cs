@@ -5,5 +5,8 @@
         TabuSearch,
         GeneticAlgorithm,
         DifferentialEvolution,
+
+        /// <summary>Exact solution of the assignment problem (Hungarian method).</summary>
+        Optimal,
     }
 }

@@ -209,6 +209,9 @@ namespace WMS.SLAP.Algorithm.Domain.AggregateModels.MaterialAggregate.Materials
         public void UpdateNumberOfStorageLocations(int numberOfStorageLocations)
         {
             this._Sp = numberOfStorageLocations;
+
+            // The ratio Tp / Sp depends on Sp: drop the cached value so the next read uses the new count.
+            this._movementRatio = null;
         }
 
         #endregion

@@ -62,19 +62,27 @@
             return string.Empty;
         }
 
-        public double GetStoragePercentage(Location location)
+        /// <summary>
+        /// Volume (m3) the sublot occupies. A started packet takes a whole packet's space, the same
+        /// rounding used for existing stock in MaterialSubLot.GetSublotVolume.
+        /// </summary>
+        public double GetSubLotVolume()
         {
             var material = this.GetMaterial();
-            if (material is not null && location is not null)
-            {
-                var packetQuantity = material.GetPacketSize() > 0 ? this.importedQuantity / material.GetPacketSize() : 0;
-                var subLotVolume = material is not null ? material.GetPacketVolume() * packetQuantity : 0;
+            if (material is null || material.GetPacketSize() <= 0 || this.importedQuantity <= 0)
+                return 0;
 
-                var locationVolume = location.GetLocationVolume();
-                return locationVolume > 0 ? subLotVolume / locationVolume : 0;
-            }
+            var packetQuantity = Math.Ceiling(this.importedQuantity / material.GetPacketSize());
+            return material.GetPacketVolume() * packetQuantity;
+        }
 
-            return 0;
+        public double GetStoragePercentage(Location location)
+        {
+            if (location is null)
+                return 0;
+
+            var locationVolume = location.GetLocationVolume();
+            return locationVolume > 0 ? this.GetSubLotVolume() / locationVolume : 0;
         }
 
         #endregion
