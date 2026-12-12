@@ -9,7 +9,6 @@ global using Microsoft.EntityFrameworkCore.Metadata.Builders;
 global using Microsoft.EntityFrameworkCore.Storage;
 global using WMS.SLAP.Algorithm.Algorithm.Extensions;
 global using WMS.SLAP.Algorithm.Algorithm.Helpers;
-global using WMS.SLAP.Algorithm.Algorithm.ObjectValue;
 global using WMS.SLAP.Algorithm.Algorithm.TabuSearch;
 global using WMS.SLAP.Algorithm.Application.DTOs.InventoryIssueDTOs;
 global using WMS.SLAP.Algorithm.Application.DTOs.InventoryReceiptDTOs;

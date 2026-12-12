@@ -1,4 +1,5 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
+using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Controllers
 {
@@ -14,7 +15,7 @@ namespace WMS.SLAP.Algorithm.Application.Controllers
         }
 
         [HttpGet("GetIssueLayoutScheduling")]
-        public async Task<IEnumerable<LocationIDTO>> GetReceiptScheduling(string warehouseId = "BB01")
+        public async Task<SchedulingResultDTO<LocationIDTO>> GetIssueLayoutScheduling(string warehouseId = "BB01")
         {
             var query = new IssueLayoutSchedulingQuery(warehouseId);
 
@@ -22,7 +23,7 @@ namespace WMS.SLAP.Algorithm.Application.Controllers
         }
 
         [HttpGet("GetIssueDetailScheduling")]
-        public async Task<IEnumerable<IssueSubLotDetailIDTO>> GetIssueDetailScheduling(string warehouseId = "BB01")
+        public async Task<SchedulingResultDTO<IssueSubLotDetailIDTO>> GetIssueDetailScheduling(string warehouseId = "BB01")
         {
             var query = new IssueDetailSchedulingQuery(warehouseId);
 

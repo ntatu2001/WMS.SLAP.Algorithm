@@ -118,7 +118,7 @@
             var location = this.GetLocation();
             if (material is not null && location is not null)
             {
-                var packetQuantity = material.GetPacketSize() > 0 ? this.requestedQuantity / material.GetPacketSize() : 0;
+                var packetQuantity = material.GetPacketSize() > 0 ? Math.Ceiling(this.requestedQuantity / material.GetPacketSize()) : 0;
                 var subLotVolume = material is not null ? material.GetPacketVolume() * packetQuantity : 0;
 
                 var locationVolume = location.GetLocationVolume();

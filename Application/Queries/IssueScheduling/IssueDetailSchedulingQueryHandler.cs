@@ -1,36 +1,33 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
+using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
 {
-    public class IssueDetailSchedulingQueryHandler : IRequestHandler<IssueDetailSchedulingQuery, IEnumerable<IssueSubLotDetailIDTO>>
+    public class IssueDetailSchedulingQueryHandler : IRequestHandler<IssueDetailSchedulingQuery, SchedulingResultDTO<IssueSubLotDetailIDTO>>
     {
         private readonly IIssueSchedulingRepository _schedulingRepository;
-        private readonly IMapper _mapper;
 
-        public IssueDetailSchedulingQueryHandler(IIssueSchedulingRepository schedulingRepository, IMapper mapper)
+        public IssueDetailSchedulingQueryHandler(IIssueSchedulingRepository schedulingRepository)
         {
             _schedulingRepository = schedulingRepository;
-            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<IssueSubLotDetailIDTO>> Handle(IssueDetailSchedulingQuery request, CancellationToken cancellationToken)
+        public async Task<SchedulingResultDTO<IssueSubLotDetailIDTO>> Handle(IssueDetailSchedulingQuery request, CancellationToken cancellationToken)
         {
-            var sublotResults = await _schedulingRepository.Execute(request.WarehouseId);
-            if (sublotResults is null || sublotResults.Count == 0)
-            {
-                throw new Exception("No result for retrieving issue sublots");
-            }
+            var result = await _schedulingRepository.Execute(request.WarehouseId);
 
-            var issueSubLotDetailRDTOs = sublotResults.Select(x => new IssueSubLotDetailIDTO(issueSublotId: x.SubLot.issueSublotId,
-                                                                                             materialId: x.SubLot.GetMaterialId(),
-                                                                                             materialName: x.SubLot.GetMaterialName(),
-                                                                                             requestedQuantity: x.SubLot.requestedQuantity,
-                                                                                             storagePercentage: x.StoragePercentage <= 1.0f ? x.StoragePercentage : 1.0f,
-                                                                                             locationId: x.SubLot.GetLocationId(),
-                                                                                             materialSubLotId: x.SubLot.sublotId,
-                                                                                             lotNumber: x.SubLot.GetLotNumber(),
-                                                                                             issueLotId: x.SubLot.GetIssueLotId()));
-            return issueSubLotDetailRDTOs;
+            var items = result.Allocated.Select(x => new IssueSubLotDetailIDTO(issueSublotId: x.SubLot.issueSublotId,
+                                                                               materialId: x.SubLot.GetMaterialId(),
+                                                                               materialName: x.SubLot.GetMaterialName(),
+                                                                               requestedQuantity: x.SubLot.requestedQuantity,
+                                                                               storagePercentage: Math.Min(x.StoragePercentage, 1.0),
+                                                                               locationId: x.SubLot.GetLocationId(),
+                                                                               materialSubLotId: x.SubLot.sublotId,
+                                                                               lotNumber: x.SubLot.GetLotNumber(),
+                                                                               issueLotId: x.SubLot.GetIssueLotId()))
+                                        .ToList();
+
+            return SchedulingResultDTO<IssueSubLotDetailIDTO>.From(result, items);
         }
     }
 }

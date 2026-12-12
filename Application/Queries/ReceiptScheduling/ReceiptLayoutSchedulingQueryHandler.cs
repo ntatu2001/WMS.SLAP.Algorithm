@@ -1,87 +1,62 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
-using WMS.SLAP.Algorithm.Application.Exceptions;
+using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Queries.ReceiptScheduling
 {
-    public class ReceiptLayoutSchedulingQueryHandler : IRequestHandler<ReceiptLayoutSchedulingQuery, IEnumerable<LocationRDTO>>
+    public class ReceiptLayoutSchedulingQueryHandler : IRequestHandler<ReceiptLayoutSchedulingQuery, SchedulingResultDTO<LocationRDTO>>
     {
-        private readonly IWarehouseRepository _warehouseRepository;
-        private readonly ILocationRepository _locationRepository;
         private readonly IReceiptSchedulingRepository _schedulingRepository;
-        private readonly IMapper _mapper;
 
-        public ReceiptLayoutSchedulingQueryHandler(IWarehouseRepository warehouseRepository, ILocationRepository locationRepository, IReceiptSchedulingRepository schedulingRepository, IMapper mapper)
+        public ReceiptLayoutSchedulingQueryHandler(IReceiptSchedulingRepository schedulingRepository)
         {
-            _warehouseRepository = warehouseRepository;
-            _locationRepository = locationRepository;
             _schedulingRepository = schedulingRepository;
-            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<LocationRDTO>> Handle(ReceiptLayoutSchedulingQuery request, CancellationToken cancellationToken)
+        public async Task<SchedulingResultDTO<LocationRDTO>> Handle(ReceiptLayoutSchedulingQuery request, CancellationToken cancellationToken)
         {
-            var warehouse = await _warehouseRepository.GetWarehouseByIdAsync(request.WarehouseId);
-            if (warehouse is null)
-                throw new EntityNotFoundException(nameof(Warehouse), request.WarehouseId);
+            var algorithmType = AlgorithmTypeParser.Parse(request.AlgorithmType);
 
-            var locations = await _locationRepository.GetLocationsByWarehouseId(request.WarehouseId);
-            if (locations is null || locations.Count == 0)
-                throw new EntityNotFoundException(nameof(Location), request.WarehouseId);
+            // The scheduling run already loaded the warehouse locations with their stock: reuse them.
+            var result = await _schedulingRepository.Execute(request.WarehouseId, algorithmType);
 
-            var sublotResults = new List<(ReceiptSublot SubLot, double StoragePercentage)>();
-            if (Enum.TryParse(request.AlgorithmType, out AlgorithmType algorithmType))
-            {
-                sublotResults = await _schedulingRepository.Execute(request.WarehouseId, algorithmType);
-                if (sublotResults is null)
-                {
-                    throw new Exception("No result for Storage Locations Assignment Problem");
-                }
-            }
+            var subLotsByLocation = result.Allocated
+                .GroupBy(x => x.SubLot.locationId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
 
             var locationRDTOs = new List<LocationRDTO>();
-            foreach (var location in locations)
+            foreach (var location in LayoutLocations.Select(request.WarehouseId, result.Locations))
             {
-                var materialSubLotRDTOs = new List<MaterialSubLotRDTO>();
-                if (location.materialSubLots?.Count > 0)
-                {
-                    materialSubLotRDTOs = location.materialSubLots.Select(x =>
-                    {
-                        var storagePercent = x.GetStoragePercentage(location);
-                        var materialSublotRDTO = new MaterialSubLotRDTO(subLotId: x.materialSubLotId,
-                                                                        existingQuantity: x.existingQuantity,
-                                                                        storagePercentage: storagePercent <= 1.0f ? storagePercent : 1.0f,
-                                                                        locationId: location.locationId,
-                                                                        lotNumber: x.lotNumber);
-                        return materialSublotRDTO;
-                    }).ToList();
-                }
+                var materialSubLotRDTOs = (location.materialSubLots ?? new List<MaterialSubLot>())
+                    .Select(x => new MaterialSubLotRDTO(subLotId: x.materialSubLotId,
+                                                        existingQuantity: x.existingQuantity,
+                                                        storagePercentage: Math.Min(x.GetStoragePercentage(location), 1.0),
+                                                        locationId: location.locationId,
+                                                        lotNumber: x.lotNumber))
+                    .ToList();
 
                 var receiptSubLotRDTOs = new List<ReceiptSubLotLayoutRDTO>();
-                var sublots = sublotResults.Where(x => x.SubLot.locationId.Equals(location.locationId, StringComparison.OrdinalIgnoreCase));
-                if (sublots?.Count() > 0)
+                if (subLotsByLocation.TryGetValue(location.locationId, out var subLots))
                 {
-                    receiptSubLotRDTOs = sublots.Select(x =>
+                    receiptSubLotRDTOs = subLots.Select(x =>
                     {
                         var material = x.SubLot.GetMaterial();
-                        var receiptSubLotRDTO = new ReceiptSubLotLayoutRDTO(receiptSublotId: x.SubLot.receiptSublotId,
-                                                                            materialId: x.SubLot.GetMaterialId(),
-                                                                            materialName: x.SubLot.GetMaterialName(),
-                                                                            lotNumber: x.SubLot.receiptLotId,
-                                                                            importedQuantity: x.SubLot.importedQuantity,
-                                                                            locationId: x.SubLot.locationId,
-                                                                            storagePercentage: x.StoragePercentage <= 1.0f ? x.StoragePercentage : 1.0f,
-                                                                            storageLevel: material is not null ? material.GetLimitStorageLevel() : 0);
-                        return receiptSubLotRDTO;
+                        return new ReceiptSubLotLayoutRDTO(receiptSublotId: x.SubLot.receiptSublotId,
+                                                           materialId: x.SubLot.GetMaterialId(),
+                                                           materialName: x.SubLot.GetMaterialName(),
+                                                           lotNumber: x.SubLot.receiptLotId,
+                                                           importedQuantity: x.SubLot.importedQuantity,
+                                                           locationId: x.SubLot.locationId,
+                                                           storagePercentage: x.StoragePercentage,
+                                                           storageLevel: material is not null ? material.GetLimitStorageLevel() : 0);
                     }).ToList();
                 }
-                          
-                var locationRDTO = new LocationRDTO(locationId: location.locationId,
-                                                    materialSubLots: materialSubLotRDTOs,
-                                                    receiptSubLots: receiptSubLotRDTOs);   
-                locationRDTOs.Add(locationRDTO);
+
+                locationRDTOs.Add(new LocationRDTO(locationId: location.locationId,
+                                                   materialSubLots: materialSubLotRDTOs,
+                                                   receiptSubLots: receiptSubLotRDTOs));
             }
 
-            return locationRDTOs;
+            return SchedulingResultDTO<LocationRDTO>.From(result, locationRDTOs);
         }
     }
 }

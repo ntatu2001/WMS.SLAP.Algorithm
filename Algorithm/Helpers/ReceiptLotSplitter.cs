@@ -1,105 +1,72 @@
 ﻿namespace WMS.SLAP.Algorithm.Algorithm.Helpers
 {
-    public class ReceiptLotSplitter : IDisposable
+    /// <summary>
+    /// Splits receipt lots into sublots, each holding as many whole packets as fit into one
+    /// standard (empty) location. The last sublot of a lot holds the remainder.
+    /// </summary>
+    public class ReceiptLotSplitter
     {
-        private List<ReceiptLot> receiptLots { get; set; }
-        private double locationVolume { get; set; }
+        private readonly IReadOnlyList<ReceiptLot> receiptLots;
+        private readonly double locationVolume;
 
-        #region Constructor
-
-        public ReceiptLotSplitter(List<ReceiptLot> receiptLots, Warehouse warehouse)
+        /// <param name="receiptLots">Lots whose material has valid PacketSize and packet volume.</param>
+        /// <param name="locationVolume">Volume (m3) of a standard location of the warehouse.</param>
+        public ReceiptLotSplitter(IReadOnlyList<ReceiptLot> receiptLots, double locationVolume)
         {
             this.receiptLots = receiptLots;
-            this.locationVolume = warehouse?.locations?.Count > 0 ? warehouse.GetLocationVolume() : 0;
+            this.locationVolume = locationVolume;
         }
 
-        #endregion
+        /// <summary>Number of whole packets of a material that fit into one standard location.</summary>
+        public int GetPacketQuantityPerLocation(Material? material)
+        {
+            var packetVolume = material?.GetPacketVolume() ?? 0;
+            if (locationVolume <= 0 || packetVolume <= 0)
+                return 0;
 
-        #region Split Receipt Lots to multiple Receipt Sublots
+            // Tolerance for floating-point error: 1.2 / 0.1 evaluates to 11.999999999999998,
+            // which plain Math.Floor turns into 11 packets instead of 12.
+            return (int)Math.Floor(locationVolume / packetVolume + 1e-9);
+        }
 
         /// <summary>
-        /// Split receipt entries to multiple sublots (with empty location) based on the volume size.
+        /// Split receipt lots into sublots (without location yet) based on the location volume.
+        /// Lots whose packets do not fit into a location produce no sublot; the caller reports them.
         /// </summary>
-        /// <returns></returns>
         public IEnumerable<ReceiptSublot> GetReceiptSubLots()
         {
             foreach (var receiptLot in this.receiptLots)
             {
                 var material = receiptLot.material;
-                if (material is not null)
+                if (material is null)
+                    continue;
+
+                int packetQuantityPerLocation = GetPacketQuantityPerLocation(material);
+                int packetSize = material.GetPacketSize();
+                if (packetQuantityPerLocation <= 0 || packetSize <= 0 || receiptLot.importedQuantity <= 0)
+                    continue;
+
+                double quantityPerLocation = (double)packetSize * packetQuantityPerLocation;
+                int lotPacketQuantity = (int)Math.Ceiling(receiptLot.importedQuantity / packetSize);
+                int subLotCount = (int)Math.Ceiling((double)lotPacketQuantity / packetQuantityPerLocation);
+
+                for (int subLotIndex = 0; subLotIndex < subLotCount; subLotIndex++)
                 {
-                    int packetQuantityPerLocation = CalculatePacketQuantityPerLocation(material);
-                    var packetSize = material.GetPacketSize();
-                    int subLotCount = CalculateNumberOfSubLot(receiptLot.importedQuantity, packetSize, packetQuantityPerLocation);
+                    double subLotQuantity = subLotIndex == subLotCount - 1
+                        ? receiptLot.importedQuantity - quantityPerLocation * subLotIndex
+                        : quantityPerLocation;
 
-                    for (int subLotIndex = 0; subLotIndex < subLotCount; subLotIndex++)
-                    {
-                        var subLotId = $"{receiptLot.receiptLotId}_{subLotIndex}";
-                        var quantityPerLocation = packetSize * packetQuantityPerLocation;
+                    var receiptSubLot = new ReceiptSublot(receiptSublotId: $"{receiptLot.receiptLotId}_{subLotIndex}",
+                                                          importedQuantity: subLotQuantity,
+                                                          subLotStatus: LotStatus.Pending,
+                                                          unitOfMeasure: UnitOfMeasure.None,
+                                                          locationId: string.Empty,
+                                                          receiptLotId: receiptLot.receiptLotId);
 
-                        double subLotQuantity;
-                        if (subLotIndex == subLotCount - 1)
-                        {
-                            subLotQuantity = receiptLot.importedQuantity - quantityPerLocation * subLotIndex;
-                        }
-                        else
-                        {
-                            subLotQuantity = quantityPerLocation;
-                        }
-
-                        var receiptSubLot = new ReceiptSublot(receiptSublotId: subLotId,
-                                                              importedQuantity: subLotQuantity,
-                                                              subLotStatus: LotStatus.Pending,
-                                                              unitOfMeasure: UnitOfMeasure.None,
-                                                              locationId: string.Empty,
-                                                              receiptLotId: receiptLot.receiptLotId);
-
-                        receiptSubLot.UpdateReceiptLot(receiptLot);
-                        yield return receiptSubLot;
-                    }
+                    receiptSubLot.UpdateReceiptLot(receiptLot);
+                    yield return receiptSubLot;
                 }
             }
         }
-
-        /// <summary>
-        /// Calculate the locations which 
-        /// </summary>
-        /// <param name="lotQuantity"></param>
-        /// <param name="packetQuantityPerLocation"></param>
-        /// <returns></returns>
-        private int CalculateNumberOfSubLot(double lotQuantity, int packetSize, int packetQuantityPerLocation)
-        {
-            var lotPacketQuantity = Math.Ceiling(lotQuantity / packetSize);
-
-            return packetQuantityPerLocation > 0 ? (int)Math.Ceiling(lotPacketQuantity / packetQuantityPerLocation) : 0;
-        }
-
-        /// <summary>
-        /// Calculate the quantity of material per location.
-        /// </summary>
-        /// <param name="material"></param>
-        /// <returns></returns>
-        private int CalculatePacketQuantityPerLocation(Material? material)
-        {
-            if (material is null)
-                return 0;
-
-            var materialPacketVolume = material.GetPacketVolume();
-            return locationVolume > 0 && materialPacketVolume > 0 ? (int)Math.Floor(locationVolume / materialPacketVolume) : 0;
-        }
-
-        #endregion
-
-        #region Dispose Method
-
-        /// <summary>
-        /// Clean up after using this class .
-        /// </summary>
-        public void Dispose()
-        {
-            GC.SuppressFinalize(this);
-        }
-
-        #endregion
     }
 }

@@ -1,92 +1,75 @@
 ﻿using WMS.SLAP.Algorithm.Application.DTOs.IssueResults;
-using WMS.SLAP.Algorithm.Application.DTOs.LocationDTOs;
-using WMS.SLAP.Algorithm.Application.DTOs.ReceiptResults;
-using WMS.SLAP.Algorithm.Application.Exceptions;
+using WMS.SLAP.Algorithm.Application.DTOs.SchedulingResults;
 
 namespace WMS.SLAP.Algorithm.Application.Queries.IssueScheduling
 {
-    public class IssueLayoutSchedulingQueryHandler : IRequestHandler<IssueLayoutSchedulingQuery, IEnumerable<LocationIDTO>>
+    public class IssueLayoutSchedulingQueryHandler : IRequestHandler<IssueLayoutSchedulingQuery, SchedulingResultDTO<LocationIDTO>>
     {
-
-        private readonly IWarehouseRepository _warehouseRepository;
-        private readonly ILocationRepository _locationRepository;
         private readonly IIssueSchedulingRepository _schedulingRepository;
-        private readonly IMapper _mapper;
 
-        public IssueLayoutSchedulingQueryHandler(IWarehouseRepository warehouseRepository, ILocationRepository locationRepository, IIssueSchedulingRepository schedulingRepository, IMapper mapper)
+        public IssueLayoutSchedulingQueryHandler(IIssueSchedulingRepository schedulingRepository)
         {
-            _warehouseRepository = warehouseRepository;
-            _locationRepository = locationRepository;
             _schedulingRepository = schedulingRepository;
-            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<LocationIDTO>> Handle(IssueLayoutSchedulingQuery request, CancellationToken cancellationToken)
+        public async Task<SchedulingResultDTO<LocationIDTO>> Handle(IssueLayoutSchedulingQuery request, CancellationToken cancellationToken)
         {
-            var warehouse = await _warehouseRepository.GetWarehouseByIdAsync(request.WarehouseId);
-            if (warehouse is null)
-                throw new EntityNotFoundException(nameof(Warehouse), request.WarehouseId);
+            // The scheduling run already loaded the warehouse locations with their stock: reuse them.
+            var result = await _schedulingRepository.Execute(request.WarehouseId);
 
-            var locations = await _locationRepository.GetLocationsByWarehouseId(request.WarehouseId);
-            if (locations is null || locations.Count == 0)
-                throw new EntityNotFoundException(nameof(Location), request.WarehouseId);
+            var subLotsByLocation = result.Allocated
+                .GroupBy(x => x.SubLot.GetLocationId(), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
 
-            var issueSublotResults = await _schedulingRepository.Execute(request.WarehouseId);
-            if (issueSublotResults is null || issueSublotResults.Count == 0)
-            {
-                throw new Exception("No result for retrieving issue sublots");
-            }
+            // Quantity picked from each stock sublot. Keyed by sublot id: keying by lot number counted
+            // a pick twice when one location held two sublots of the same lot.
+            var pickedBySubLot = result.Allocated
+                .GroupBy(x => x.SubLot.sublotId)
+                .ToDictionary(g => g.Key, g => g.Sum(x => x.SubLot.requestedQuantity));
 
             var locationIDTOs = new List<LocationIDTO>();
-            foreach (var location in locations)
+            foreach (var location in LayoutLocations.Select(request.WarehouseId, result.Locations))
             {
                 var issueSubLotIDTOs = new List<IssueSubLotLayoutIDTO>();
-                var issueSublots = issueSublotResults.Where(x => x.SubLot.GetLocationId().Equals(location.locationId, StringComparison.OrdinalIgnoreCase));
-                if (issueSublots?.Count() > 0)
+                if (subLotsByLocation.TryGetValue(location.locationId, out var issueSubLots))
                 {
-                    issueSubLotIDTOs = issueSublots.Select(x =>
-                    {
-                        var issueSubLotIDTO = new IssueSubLotLayoutIDTO(issueSublotId: x.SubLot.issueSublotId,
-                                                                        lotNumber: x.SubLot.materialSublot.lotNumber,
-                                                                        requestedQuantity: x.SubLot.requestedQuantity,
-                                                                        locationId: x.SubLot.GetLocationId(),
-                                                                        storagePercentage: x.StoragePercentage <= 1.0f ? x.StoragePercentage : 1.0f);
-                        return issueSubLotIDTO;
-                    }).ToList();
+                    issueSubLotIDTOs = issueSubLots.Select(x => new IssueSubLotLayoutIDTO(issueSublotId: x.SubLot.issueSublotId,
+                                                                                          lotNumber: x.SubLot.GetLotNumber(),
+                                                                                          requestedQuantity: x.SubLot.requestedQuantity,
+                                                                                          locationId: x.SubLot.GetLocationId(),
+                                                                                          storagePercentage: Math.Min(x.StoragePercentage, 1.0)))
+                                                   .ToList();
                 }
 
                 var materialSubLotIDTOs = new List<MaterialSubLotIDTO>();
-                if (location.materialSubLots?.Count > 0)
+                foreach (var materialSublot in location.materialSubLots ?? new List<MaterialSubLot>())
                 {
-                    foreach (var materialSublot in location.materialSubLots)
-                    {
-                        var lotNumber = materialSublot.lotNumber;
-                        var getIssueSublots = issueSubLotIDTOs?.Count > 0 ? issueSubLotIDTOs.Where(x => x.LotNumber.Equals(lotNumber)).ToList() : null;
-                        if (getIssueSublots?.Count > 0)
-                        {
-                            materialSublot.existingQuantity -= getIssueSublots.Sum(x => x.RequestedQuantity);
-                        }
+                    // Remaining stock after picking, without changing the tracked entity.
+                    var picked = pickedBySubLot.TryGetValue(materialSublot.materialSubLotId, out var quantity) ? quantity : 0;
+                    var remaining = materialSublot.existingQuantity - picked;
+                    if (remaining <= 0)
+                        continue;
 
-                        if (materialSublot.existingQuantity > 0)
-                        {
-                            var storagePercent = materialSublot.GetStoragePercentage(location);
-                            var materialSubLotIDTO = new MaterialSubLotIDTO(subLotId: materialSublot.materialSubLotId,
-                                                                            existingQuantity: materialSublot.existingQuantity,
-                                                                            storagePercentage: storagePercent <= 1.0f ? storagePercent : 1.0f,
-                                                                            locationId: location.locationId,
-                                                                            lotNumber: lotNumber);
-                            materialSubLotIDTOs.Add(materialSubLotIDTO);
-                        }
-                    }
+                    // Same rounding as MaterialSubLot.GetSublotVolume: a started packet takes a whole packet's space.
+                    var material = materialSublot.GetMaterial();
+                    var packetSize = material?.GetPacketSize() ?? 0;
+                    var remainingVolume = packetSize > 0 ? material!.GetPacketVolume() * Math.Ceiling(remaining / packetSize) : 0;
+                    var locationVolume = location.GetLocationVolume();
+                    var storagePercent = locationVolume > 0 ? remainingVolume / locationVolume : 0;
+
+                    materialSubLotIDTOs.Add(new MaterialSubLotIDTO(subLotId: materialSublot.materialSubLotId,
+                                                                   existingQuantity: remaining,
+                                                                   storagePercentage: Math.Min(storagePercent, 1.0),
+                                                                   locationId: location.locationId,
+                                                                   lotNumber: materialSublot.lotNumber));
                 }
 
-                var locationIDTO = new LocationIDTO(locationId: location.locationId,
-                                                    materialSubLots: materialSubLotIDTOs,
-                                                    issueSubLots: issueSubLotIDTOs);
-                locationIDTOs.Add(locationIDTO);
+                locationIDTOs.Add(new LocationIDTO(locationId: location.locationId,
+                                                   materialSubLots: materialSubLotIDTOs,
+                                                   issueSubLots: issueSubLotIDTOs));
             }
 
-            return locationIDTOs;
+            return SchedulingResultDTO<LocationIDTO>.From(result, locationIDTOs);
         }
     }
 }
