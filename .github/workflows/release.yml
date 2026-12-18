@@ -1,0 +1,58 @@
+name: Release on PR merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Only when the PR was actually merged (not just closed)
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create tag and release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # Version scheme: v<major>.<minor>.<PR number>  (major = minor = 1)
+          TAG="v1.1.${PR_NUMBER}"
+
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, skipping."
+            exit 0
+          fi
+
+          # Auto-generated notes: commits/PRs since the previous release
+          gh api "repos/${REPO}/releases/generate-notes" \
+            -f tag_name="$TAG" \
+            -f target_commitish="$MERGE_SHA" \
+            --jq .body > generated.md || echo "" > generated.md
+
+          {
+            echo "## ${PR_TITLE} (#${PR_NUMBER})"
+            echo
+            echo "- Pull request: ${PR_URL}"
+            echo "- Author: @${PR_AUTHOR}"
+            echo
+            echo "---"
+            echo
+            cat generated.md
+          } > notes.md
+
+          gh release create "$TAG" \
+            --repo "$REPO" \
+            --target "$MERGE_SHA" \
+            --title "$TAG - ${PR_TITLE}" \
+            --notes-file notes.md
